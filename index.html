@@ -373,307 +373,163 @@
     <!-- 3. DATA & LOGIKA JAVASCRIPT                -->
     <!-- ========================================== -->
     <script>
-        // Data Proyek Lengkap Januari - Desember 2026
-        // Anda dapat dengan mudah mengganti 'title', 'summary', dan 'link' di sini
+        // Data Proyek Ringkas Januari - Desember 2026
+        // Hanya berisi: id, title, link (tampil di browser), copyLink (untuk tombol copy)
         const dashboardData = [
             {
                 month: "Januari",
                 projects: [
-                    {
-                        id: "jan-1",
-                        title: "Rekrutmen Talenta Q1 2026",
-                        category: "Talent Acquisition",
-                        status: "Selesai",
-                        date: "15 Januari 2026",
-                        summary: "Penyusunan strategi rekrutmen awal tahun, pemetaan kebutuhan SDM di seluruh divisi operasional, serta pelaksanaan seleksi batch pertama tahun 2026.",
-                        highlights: ["Target 25 kandidat terpenuhi", "Waktu rekrutmen turun 18%", "Integrasi sistem ATS baru"],
-                        link: "https://occ-team-gz.github.io/Desain-Mahar/"
-                    },
-                    {
-                        id: "jan-2",
-                        title: "Kick-Off KPI & Sasaran SDM",
-                        category: "Performance",
-                        status: "Selesai",
-                        date: "28 Januari 2026",
-                        summary: "Sosialisasi target kerja individu dan departemen tahun 2026 untuk menyelaraskan visi Kor SDM dengan rencana strategis perusahaan.",
-                        highlights: ["100% divisi telah tandatangan KPI", "Dashboard monitoring aktif"],
-                        link: "https://www.contoh-kpi-jan2026.com"
-                    }
+                    { id: "jan-1",
+                      title: "Rekrutmen Talenta Q1 2026",
+                      link: "https://occ-team-gz.github.io/Desain-Mahar/",
+                      copyLink: "https://www.contoh-copy-jan1.com" },
+                    { id: "jan-2",
+                      title: "Kick-Off KPI & Sasaran SDM",
+                      link: "https://www.contoh-kpi-jan2026.com",
+                      copyLink: "https://www.contoh-copy-jan2.com" }
                 ]
             },
             {
                 month: "Februari",
                 projects: [
-                    {
-                        id: "feb-1",
-                        title: "Program Onboarding Karyawan Baru",
-                        category: "People Development",
-                        status: "Selesai",
-                        date: "10 Februari 2026",
-                        summary: "Pelaksanaan orientasi komprehensif bagi karyawan baru mencakup pengenalan budaya kerja, SOP perusahaan, dan sesi mentoring langsung.",
-                        highlights: ["Skor kepuasan peserta 4.8/5", "20 karyawan baru terintegrasi"],
-                        link: "https://www.contoh-onboarding-feb2026.com"
-                    },
-                    {
-                        id: "feb-2",
-                        title: "Audit Administrasi & Payroll",
-                        category: "Compensation & Benefit",
-                        status: "Selesai",
-                        date: "25 Februari 2026",
-                        summary: "Pemeriksaan rutin keakuratan data absensi, tunjangan, dan sistem penggajian untuk memastikan kepatuhan regulasi ketenagakerjaan.",
-                        highlights: ["Akurasi data 99.9%", "Zero error pencairan"],
-                        link: "https://www.contoh-payroll-feb2026.com"
-                    }
+                    { id: "feb-1",
+                      title: "Program Onboarding Karyawan",
+                      link: "https://www.contoh-onboarding-feb2026.com",
+                      copyLink: "https://www.contoh-copy-feb1.com" },
+                    { id: "feb-2",
+                      title: "Audit Administrasi & Payroll",
+                      link: "https://www.contoh-payroll-feb2026.com",
+                      copyLink: "https://www.contoh-copy-feb2.com" }
                 ]
             },
             {
                 month: "Maret",
                 projects: [
-                    {
-                        id: "mar-1",
-                        title: "Pelatihan Leadership Dasar",
-                        category: "Learning & Development",
-                        status: "Selesai",
-                        date: "12 Maret 2026",
-                        summary: "Workshop kepemimpinan bagi para Supervisor dan Team Leader guna meningkatkan efektivitas komunikasi serta pengambilan keputusan tim.",
-                        highlights: ["35 peserta lulus sertifikasi", "Studi kasus operasional nyata"],
-                        link: "https://www.contoh-leadership-mar2026.com"
-                    },
-                    {
-                        id: "mar-2",
-                        title: "Evaluasi Kinerja Kuartal I",
-                        category: "Performance",
-                        status: "Selesai",
-                        date: "30 Maret 2026",
-                        summary: "Review capaian KPI triwulan pertama tahun 2026 dan penyusunan rencana tindak lanjut bagi unit yang membutuhkan pendampingan.",
-                        highlights: ["Capaian rata-rata 94%", "Laporan Q1 siap dipresentasikan"],
-                        link: "https://www.contoh-evaluasiq1-mar2026.com"
-                    }
+                    { id: "mar-1",
+                      title: "Pelatihan Leadership Dasar",
+                      link: "https://www.contoh-leadership-mar2026.com",
+                      copyLink: "https://www.contoh-copy-mar1.com" },
+                    { id: "mar-2",
+                      title: "Evaluasi Kinerja Kuartal I",
+                      link: "https://www.contoh-evaluasiq1-mar2026.com",
+                      copyLink: "https://www.contoh-copy-mar2.com" }
                 ]
             },
             {
                 month: "April",
                 projects: [
-                    {
-                        id: "apr-1",
-                        title: "Survei Kepuasan Karyawan",
-                        category: "Employee Engagement",
-                        status: "Selesai",
-                        date: "14 April 2026",
-                        summary: "Pengumpulan aspirasi dan tingkat keterikatan (engagement) karyawan terhadap lingkungan kerja, fasilitas, dan gaya kepemimpinan.",
-                        highlights: ["Partisipasi responden 92%", "Skor eNPS meningkat +12 poin"],
-                        link: "https://www.contoh-survei-apr2026.com"
-                    },
-                    {
-                        id: "apr-2",
-                        title: "Pembaruan SOP Kor SDM",
-                        category: "Policy & Compliance",
-                        status: "Selesai",
-                        date: "27 April 2026",
-                        summary: "Revisi dan digitalisasi standar operasional prosedur cuti, lembur, dan perjalanan dinas agar lebih efisien dan transparan.",
-                        highlights: ["Proses approval lebih cepat 50%", "Tersedia di portal internal"],
-                        link: "https://www.contoh-sop-apr2026.com"
-                    }
+                    { id: "apr-1",
+                      title: "Survei Kepuasan Karyawan",
+                      link: "https://www.contoh-survei-apr2026.com",
+                      copyLink: "https://www.contoh-copy-apr1.com" },
+                    { id: "apr-2",
+                      title: "Pembaruan SOP Kor SDM",
+                      link: "https://www.contoh-sop-apr2026.com",
+                      copyLink: "https://www.contoh-copy-apr2.com" }
                 ]
             },
             {
                 month: "Mei",
                 projects: [
-                    {
-                        id: "mei-1",
-                        title: "Workshop Digitalisasi HR",
-                        category: "Innovation",
-                        status: "Selesai",
-                        date: "18 Mei 2026",
-                        summary: "Pelatihan pemanfaatan teknologi dan otomasi data dalam pengelolaan administrasi serta analitik sumber daya manusia.",
-                        highlights: ["Penghematan 10 jam kerja/minggu", "Template dashboard otomatis"],
-                        link: "https://www.contoh-digital-mei2026.com"
-                    },
-                    {
-                        id: "mei-2",
-                        title: "Program Kesejahteraan & K3",
-                        category: "Health & Safety",
-                        status: "Selesai",
-                        date: "29 Mei 2026",
-                        summary: "Pelaksanaan pemeriksaan kesehatan berkala (Medical Check Up) dan sosialisasi keselamatan kerja di area operasional.",
-                        highlights: ["150 karyawan mengikuti MCU", "Simulasi tanggap darurat sukses"],
-                        link: "https://www.contoh-k3-mei2026.com"
-                    }
+                    { id: "mei-1",
+                      title: "Workshop Digitalisasi HR",
+                      link: "https://www.contoh-digital-mei2026.com",
+                      copyLink: "https://www.contoh-copy-mei1.com" },
+                    { id: "mei-2",
+                      title: "Program Kesejahteraan & K3",
+                      link: "https://www.contoh-k3-mei2026.com",
+                      copyLink: "https://www.contoh-copy-mei2.com" }
                 ]
             },
             {
                 month: "Juni",
                 projects: [
-                    {
-                        id: "jun-1",
-                        title: "Mid-Year Review 2026",
-                        category: "Performance",
-                        status: "Selesai",
-                        date: "19 Juni 2026",
-                        summary: "Evaluasi tengah tahun secara menyeluruh terhadap pencapaian target Kor SDM semester I dan penyesuaian strategi semester II.",
-                        highlights: ["Presentasi direksi berjalan lancar", "Proyeksi anggaran terkendali"],
-                        link: "https://www.contoh-midyear-jun2026.com"
-                    },
-                    {
-                        id: "jun-2",
-                        title: "Talent Mapping & Suksesi",
-                        category: "Talent Management",
-                        status: "Selesai",
-                        date: "26 Juni 2026",
-                        summary: "Pemetaan potensi karyawan terbaik (high-potential) untuk mempersiapkan kandidat pemimpin masa depan di perusahaan.",
-                        highlights: ["9-Box Matrix diperbarui", "15 kandidat suksesor teridentifikasi"],
-                        link: "https://www.contoh-talent-jun2026.com"
-                    }
+                    { id: "jun-1",
+                      title: "Mid-Year Review 2026",
+                      link: "https://www.contoh-midyear-jun2026.com",
+                      copyLink: "https://www.contoh-copy-jun1.com" },
+                    { id: "jun-2",
+                      title: "Talent Mapping & Suksesi",
+                      link: "https://www.contoh-talent-jun2026.com",
+                      copyLink: "https://www.contoh-copy-jun2.com" }
                 ]
             },
             {
                 month: "Juli",
                 projects: [
-                    {
-                        id: "jul-1",
-                        title: "Rekrutmen & Magang Batch 2",
-                        category: "Talent Acquisition",
-                        status: "Berjalan",
-                        date: "10 Juli 2026",
-                        summary: "Kerjasama dengan universitas mitra untuk program magang bersertifikat serta pemenuhan posisi spesialis semester II.",
-                        highlights: ["5 universitas mitra aktif", "12 posisi strategis terisi"],
-                        link: "https://www.contoh-magang-jul2026.com"
-                    },
-                    {
-                        id: "jul-2",
-                        title: "Gathering & Team Building",
-                        category: "Employee Engagement",
-                        status: "Berjalan",
-                        date: "24 Juli 2026",
-                        summary: "Kegiatan luar ruangan untuk mempererat kolaborasi lintas divisi dan meningkatkan semangat kebersamaan seluruh staf.",
-                        highlights: ["Tingkat kehadiran 95%", "Dokumentasi video telah dirilis"],
-                        link: "https://www.contoh-gathering-jul2026.com"
-                    }
+                    { id: "jul-1",
+                      title: "Rekrutmen & Magang Batch 2",
+                      link: "https://www.contoh-magang-jul2026.com",
+                      copyLink: "https://www.contoh-copy-jul1.com" },
+                    { id: "jul-2",
+                      title: "Gathering & Team Building",
+                      link: "https://www.contoh-gathering-jul2026.com",
+                      copyLink: "https://www.contoh-copy-jul2.com" }
                 ]
             },
             {
                 month: "Agustus",
                 projects: [
-                    {
-                        id: "agu-1",
-                        title: "Semarak Budaya Kerja 2026",
-                        category: "Corporate Culture",
-                        status: "Berjalan",
-                        date: "17 Agustus 2026",
-                        summary: "Rangkaian kegiatan peringatan kemerdekaan sekaligus kampanye internalisasi nilai-nilai inti perusahaan kepada seluruh insan SDM.",
-                        highlights: ["Lomba inovasi antar unit", "Penghargaan karyawan teladan"],
-                        link: "https://www.contoh-budaya-agu2026.com"
-                    },
-                    {
-                        id: "agu-2",
-                        title: "Sertifikasi Kompetensi Profesi",
-                        category: "Learning & Development",
-                        status: "Berjalan",
-                        date: "28 Agustus 2026",
-                        summary: "Pengiriman staf terpilih untuk mengikuti uji kompetensi dan sertifikasi nasional sesuai bidang keahlian masing-masing.",
-                        highlights: ["100% tingkat kelulusan", "Lisensi aktif 3 tahun"],
-                        link: "https://www.contoh-sertifikasi-agu2026.com"
-                    }
+                    { id: "agu-1",
+                      title: "Semarak Budaya Kerja 2026",
+                      link: "https://www.contoh-budaya-agu2026.com",
+                      copyLink: "https://www.contoh-copy-agu1.com" },
+                    { id: "agu-2",
+                      title: "Sertifikasi Kompetensi Profesi",
+                      link: "https://www.contoh-sertifikasi-agu2026.com",
+                      copyLink: "https://www.contoh-copy-agu2.com" }
                 ]
             },
             {
                 month: "September",
                 projects: [
-                    {
-                        id: "sep-1",
-                        title: "Evaluasi Kinerja Kuartal III",
-                        category: "Performance",
-                        status: "Direncanakan",
-                        date: "22 September 2026",
-                        summary: "Pemantauan progres sasaran kerja triwulan ketiga dan identifikasi peluang akselerasi menjelang kuartal terakhir tahun 2026.",
-                        highlights: ["Fokus pada penyelesaian KPI", "Sesi 1-on-1 coaching"],
-                        link: "https://www.contoh-evaluasiq3-sep2026.com"
-                    },
-                    {
-                        id: "sep-2",
-                        title: "Optimalisasi Sistem HRIS",
-                        category: "Technology",
-                        status: "Direncanakan",
-                        date: "29 September 2026",
-                        summary: "Pembaruan fitur aplikasi mandiri karyawan (Employee Self-Service) untuk mempercepat layanan administrasi harian.",
-                        highlights: ["Integrasi notifikasi mobile", "Keamanan data ditingkatkan"],
-                        link: "https://www.contoh-hris-sep2026.com"
-                    }
+                    { id: "sep-1",
+                      title: "Evaluasi Kinerja Kuartal III",
+                      link: "https://www.contoh-evaluasiq3-sep2026.com",
+                      copyLink: "https://www.contoh-copy-sep1.com" },
+                    { id: "sep-2",
+                      title: "Optimalisasi Sistem HRIS",
+                      link: "https://www.contoh-hris-sep2026.com",
+                      copyLink: "https://www.contoh-copy-sep2.com" }
                 ]
             },
             {
                 month: "Oktober",
                 projects: [
-                    {
-                        id: "okt-1",
-                        title: "Perencanaan Anggaran SDM 2027",
-                        category: "Strategic Planning",
-                        status: "Direncanakan",
-                        date: "16 Oktober 2026",
-                        summary: "Penyusunan draf kebutuhan anggaran tenaga kerja, pelatihan, dan fasilitas kesejahteraan karyawan untuk tahun buku berikutnya.",
-                        highlights: ["Analisis efisiensi biaya", "Rencana penambahan formasi"],
-                        link: "https://www.contoh-budget-okt2026.com"
-                    },
-                    {
-                        id: "okt-2",
-                        title: "Forum Diskusi & Townhall",
-                        category: "Internal Comm",
-                        status: "Direncanakan",
-                        date: "30 Oktober 2026",
-                        summary: "Pertemuan terbuka antara manajemen dan seluruh karyawan untuk membahas capaian terbaru serta rencana akhir tahun.",
-                        highlights: ["Sesi tanya jawab interaktif", "Update arah kebijakan 2027"],
-                        link: "https://www.contoh-townhall-okt2026.com"
-                    }
+                    { id: "okt-1",
+                      title: "Perencanaan Anggaran SDM 2027",
+                      link: "https://www.contoh-budget-okt2026.com",
+                      copyLink: "https://www.contoh-copy-okt1.com" },
+                    { id: "okt-2",
+                      title: "Forum Diskusi & Townhall",
+                      link: "https://www.contoh-townhall-okt2026.com",
+                      copyLink: "https://www.contoh-copy-okt2.com" }
                 ]
             },
             {
                 month: "November",
                 projects: [
-                    {
-                        id: "nov-1",
-                        title: "Review Struktur & Beban Kerja",
-                        category: "Org Development",
-                        status: "Direncanakan",
-                        date: "13 November 2026",
-                        summary: "Analisis beban kerja (Workload Analysis) guna memastikan efektivitas struktur organisasi dan pemerataan tugas antar unit.",
-                        highlights: ["Rekomendasi penyesuaian posisi", "Efisiensi alur koordinasi"],
-                        link: "https://www.contoh-wla-nov2026.com"
-                    },
-                    {
-                        id: "nov-2",
-                        title: "Persiapan Apresiasi Karyawan",
-                        category: "Employee Engagement",
-                        status: "Direncanakan",
-                        date: "27 November 2026",
-                        summary: "Penilaian akhir kandidat penerima penghargaan masa kerja (Long Service Award) dan kategori inovasi terbaik tahun 2026.",
-                        highlights: ["Penilaian objektif lintas tim", "Finalisasi konsep acara"],
-                        link: "https://www.contoh-apresiasi-nov2026.com"
-                    }
+                    { id: "nov-1",
+                      title: "Review Struktur & Beban Kerja",
+                      link: "https://www.contoh-wla-nov2026.com",
+                      copyLink: "https://www.contoh-copy-nov1.com" },
+                    { id: "nov-2",
+                      title: "Persiapan Apresiasi Karyawan",
+                      link: "https://www.contoh-apresiasi-nov2026.com",
+                      copyLink: "https://www.contoh-copy-nov2.com" }
                 ]
             },
             {
                 month: "Desember",
                 projects: [
-                    {
-                        id: "des-1",
-                        title: "Laporan Akhir Tahun Kor SDM 2026",
-                        category: "Annual Report",
-                        status: "Direncanakan",
-                        date: "18 Desember 2026",
-                        summary: "Penyusunan laporan komprehensif seluruh capaian, tantangan, dan pelajaran penting (lessons learned) sepanjang tahun 2026.",
-                        highlights: ["Ringkasan eksekutif lengkap", "Data perbandingan 2025 vs 2026"],
-                        link: "https://www.contoh-laporantahunan-des2026.com"
-                    },
-                    {
-                        id: "des-2",
-                        title: "Penetapan Roadmap SDM 2027",
-                        category: "Strategic Planning",
-                        status: "Direncanakan",
-                        date: "29 Desember 2026",
-                        summary: "Pengesahan rencana kerja strategis dan kalender program unggulan Kor SDM untuk menyambut tahun 2027.",
-                        highlights: ["Target jangka pendek & panjang", "Kesiapan implementasi Januari"],
-                        link: "https://www.contoh-roadmap-des2026.com"
-                    }
+                    { id: "des-1",
+                      title: "Laporan Akhir Tahun Kor SDM 2026",
+                      link: "https://www.contoh-laporantahunan-des2026.com",
+                      copyLink: "https://www.contoh-copy-des1.com" },
+                    { id: "des-2",
+                      title: "Penetapan Roadmap SDM 2027",
+                      link: "https://www.contoh-roadmap-des2026.com",
+                      copyLink: "https://www.contoh-copy-des2.com" }
                 ]
             }
         ];
@@ -749,13 +605,13 @@
                         <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 flex-shrink-0 opacity-70"></i>
                     `;
 
-                    // Tombol Copy Script GS (Spreadsheet) di samping setiap project
+                    // Tombol Copy Link (link berbeda) di samping setiap project
                     const copyBtn = document.createElement('button');
                     copyBtn.className = 'copy-gs-btn flex-shrink-0 p-2.5 rounded-lg border border-parchment-300 bg-white/90 hover:bg-parchment-200 text-parchment-700 transition-all cursor-pointer';
-                    copyBtn.title = 'Copy script Kode.gs';
+                    copyBtn.title = 'Salin link';
                     copyBtn.onclick = (e) => {
                         e.stopPropagation();
-                        copyProjectGsCode(proj);
+                        copyProjectLink(proj);
                     };
                     copyBtn.innerHTML = `<i data-lucide="copy" class="w-4 h-4"></i>`;
 
@@ -806,12 +662,19 @@
             if (placeholder) placeholder.classList.add('hidden');
             if (loading) loading.classList.remove('hidden');
 
-            // Load page into iframe
+            // Set iframe source and hide loading spinner once loaded
             iframe.onload = () => {
                 if (loading) loading.classList.add('hidden');
             };
             iframe.src = targetUrl;
-            showToast(`Memuat ${project.title}`);
+        }
+
+        // Fungsi Tombol "Muat Halaman" di placeholder browser
+        function selectFirstProject() {
+            if (dashboardData.length > 0 && dashboardData[0].projects.length > 0) {
+                openMonthIndex = 0;
+                selectProject(dashboardData[0].month, dashboardData[0].projects[0]);
+            }
         }
 
         // Fungsi Muat Ulang Iframe
@@ -859,16 +722,16 @@
         }
 
         // Fungsi Salin Script Kode.gs (Spreadsheet) untuk tiap Project
-        function copyProjectGsCode(project) {
-            const defaultGsCode = `// Script Google Apps Script (.gs) - ${project.title}\nfunction doGet(e) {\n  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();\n  var data = sheet.getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(data))\n    .setMimeType(ContentService.MimeType.JSON);\n}`;
-            const codeToCopy = project.gsCode || defaultGsCode;
+        // Fungsi Salin Link Terpisah untuk tiap Project
+        function copyProjectLink(project) {
+            const linkToCopy = project.copyLink || project.link || "https://occ-team-gz.github.io/Desain-Mahar/";
             const tempArea = document.createElement('textarea');
-            tempArea.value = codeToCopy;
+            tempArea.value = linkToCopy;
             document.body.appendChild(tempArea);
             tempArea.select();
             document.execCommand('copy');
             document.body.removeChild(tempArea);
-            showToast(`Kode .gs "${project.title}" disalin!`);
+            showToast(`Link "${project.title}" disalin!`);
         }
 
         // Fungsi Toggle Mode Dark (Outline Hijau Tosca Neon)
@@ -902,9 +765,16 @@
 
         // Inisialisasi saat halaman dimuat
         window.onload = function() {
-            renderMonthList();
-            lucide.createIcons();
-            startSplashAutoClose();
+            try {
+                renderMonthList();
+                if (window.lucide && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.error('Init error:', err);
+            } finally {
+                startSplashAutoClose();
+            }
         };
     </script>
 </body>
