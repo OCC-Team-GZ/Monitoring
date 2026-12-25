@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kor SDM Tahun 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for classic touch -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#fcfaf5',
+                            100: '#f5efe2',
+                            200: '#ebe0c9',
+                            300: '#dccaa5',
+                            400: '#cbb07f',
+                            500: '#b8945d',
+                            600: '#a17a48',
+                            700: '#825e39',
+                            800: '#6a4d32',
+                            900: '#57402b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle paper background pattern matching the sketch vibe */
+        body {
+            background-color: #f5efe2;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(203, 176, 127, 0.25) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(161, 122, 72, 0.2) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            color: #423020;
+        }
+
+        /* Custom Scrollbar for sidebar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(220, 202, 165, 0.3);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbb07f;
+            border-radius: 10px;
+        }
+        /* Intro Splash Screen Animations (Muncul satu per satu lalu hilang) */
+        @keyframes stepFadeInOut {
+            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+            18% { opacity: 1; transform: translateY(0) scale(1); }
+            78% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-18px) scale(1.03); }
+        }
+        @keyframes lineExpand {
+            0% { width: 0%; opacity: 0; }
+            100% { width: 120px; opacity: 1; }
+        }
+
+        .step-1 {
+            opacity: 0;
+            position: absolute;
+            animation: stepFadeInOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+        }
+        .step-2 {
+            opacity: 0;
+            position: absolute;
+            animation: stepFadeInOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+        }
+        .step-3 {
+            opacity: 0;
+            position: absolute;
+            animation: stepFadeInOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) 2.3s forwards;
+        }
+        .animate-line {
+            animation: lineExpand 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+            width: 0;
+            opacity: 0;
+        }
+        .animate-fade-up-btn {
+            opacity: 0;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards, pulseGlow 3s infinite 1.5s;
+        }
+
+        /* Accordion Smooth Transition */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .accordion-content.open {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        /* Preview Card Transition */
+        @keyframes cardPop {
+            0% { opacity: 0; transform: scale(0.97) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-card {
+            animation: cardPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Splash Exit Transition */
+        #splash-screen {
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+        #splash-screen.hidden-splash {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        /* ========================================== */
+        /* DARK MODE DENGAN OUTLINE HIJAU TOSCA NEON  */
+        /* ========================================== */
+        body.dark-mode {
+            background-color: #070d12;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.1) 0px, transparent 50%);
+            color: #e2e8f0;
+        }
+        body.dark-mode #splash-screen {
+            background-color: #070d12;
+        }
+        body.dark-mode .text-parchment-900,
+        body.dark-mode .text-parchment-800 {
+            color: #f0fdfa;
+        }
+        body.dark-mode .text-parchment-700,
+        body.dark-mode .text-parchment-600 {
+            color: #5eead4;
+        }
+        body.dark-mode header {
+            border-color: rgba(45, 212, 191, 0.35);
+        }
+        body.dark-mode aside,
+        body.dark-mode #preview-container {
+            background-color: rgba(11, 20, 26, 0.9);
+            border-color: #2dd4bf;
+            box-shadow: 0 0 18px rgba(45, 212, 191, 0.25), inset 0 0 8px rgba(45, 212, 191, 0.08);
+        }
+        body.dark-mode #browser-placeholder {
+            background-color: rgba(7, 13, 18, 0.85);
+        }
+        body.dark-mode .browser-topbar {
+            background-color: #0d1b22;
+            border-color: rgba(45, 212, 191, 0.4);
+        }
+        body.dark-mode .address-bar-box {
+            background-color: #070d12;
+            border-color: rgba(45, 212, 191, 0.5);
+            color: #99f6e4;
+        }
+        body.dark-mode .month-card {
+            background-color: rgba(13, 27, 34, 0.85);
+            border-color: rgba(45, 212, 191, 0.4);
+        }
+        body.dark-mode .month-card.open-card {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.28);
+        }
+        body.dark-mode .proj-btn-item {
+            background-color: rgba(7, 13, 18, 0.9);
+            border-color: rgba(45, 212, 191, 0.3);
+            color: #ccfbf1;
+        }
+        body.dark-mode .proj-btn-item:hover {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
+        }
+        body.dark-mode .proj-btn-active {
+            background-color: #0f766e;
+            border-color: #5eead4;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(45, 212, 191, 0.45);
+        }
+        body.dark-mode .copy-gs-btn {
+            background-color: rgba(13, 27, 34, 0.95);
+            border-color: rgba(45, 212, 191, 0.5);
+            color: #5eead4;
+        }
+        body.dark-mode .copy-gs-btn:hover {
+            background-color: #14b8a6;
+            color: #042f2e;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+        }
+        body.dark-mode #toast {
+            background-color: #0d1b22;
+            border: 1px solid #2dd4bf;
+            color: #5eead4;
+            box-shadow: 0 0 16px rgba(45, 212, 191, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-parchment-300 selection:text-parchment-900">
+
+    <!-- ========================================== -->
+    <!-- 1. ANIMASI PEMBUKA (SPLASH SCREEN)         -->
+    <!-- ========================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f2e8d5] px-6 text-center">
+        <!-- Decorative Corner Borders -->
+        <div class="absolute top-6 left-6 w-16 h-16 border-t-2 border-l-2 border-parchment-500/50 rounded-tl-xl"></div>
+        <div class="absolute top-6 right-6 w-16 h-16 border-t-2 border-r-2 border-parchment-500/50 rounded-tr-xl"></div>
+        <div class="absolute bottom-6 left-6 w-16 h-16 border-b-2 border-l-2 border-parchment-500/50 rounded-bl-xl"></div>
+        <div class="absolute bottom-6 right-6 w-16 h-16 border-b-2 border-r-2 border-parchment-500/50 rounded-br-xl"></div>
+
+        <!-- Subtle Background Icon -->
+        <div class="mb-6">
+            <div class="w-20 h-20 mx-auto rounded-full bg-parchment-200/80 border border-parchment-400/50 flex items-center justify-center shadow-inner">
+                <i data-lucide="presentation" class="w-9 h-9 text-parchment-800"></i>
+            </div>
+        </div>
+
+        <!-- Main Intro Text (Muncul Satu per Satu Lalu Hilang) -->
+        <div class="relative w-full max-w-3xl h-28 sm:h-36 flex items-center justify-center">
+            <p class="step-1 font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-parchment-900 tracking-tight whitespace-nowrap">
+                Presentasi
+            </p>
+            <h1 class="step-2 font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-parchment-800 leading-tight whitespace-nowrap">
+                Koordinator SDM
+            </h1>
+            <p class="step-3 font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-parchment-600 italic whitespace-nowrap">
+                Tahun 2026
+            </p>
+        </div>
+
+        <!-- Expanding Divider Line -->
+        <div class="h-1 bg-gradient-to-r from-transparent via-parchment-600 to-transparent my-6 rounded-full animate-line"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. DASHBOARD UTAMA                         -->
+    <!-- ========================================== -->
+    <div id="main-app" class="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- Top Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-parchment-300/80">
+            <div>
+                <div class="flex items-center gap-2 text-parchment-700 text-xs font-semibold uppercase tracking-widest mb-1">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    <span>Evaluasi & Monitoring</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parchment-900">
+                    Presentasi Kor SDM 2026
+                </h2>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button id="dark-mode-btn" onclick="toggleDarkMode()" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-parchment-800 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl transition-all cursor-pointer">
+                    <i data-lucide="moon" class="w-4 h-4"></i>
+                    <span id="dark-mode-label">Mode Dark</span>
+                </button>
+                <button onclick="showSplashAgain()" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-parchment-800 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl transition-colors cursor-pointer">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    <span>Putar Intro</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Split Layout (Sesuai Sketsa: Kiri Toggle List, Kanan Kotak Preview) -->
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            <!-- PANEL KIRI: Toggle Januari - Desember & Nama Project -->
+            <aside class="lg:col-span-4 xl:col-span-4 w-full bg-white/80 backdrop-blur-md border-2 border-parchment-300/90 rounded-3xl p-4 sm:p-5 shadow-lg">
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <h3 class="font-serif text-lg font-bold text-parchment-900 flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-5 h-5 text-parchment-700"></i>
+                        <span>Agenda 2026</span>
+                    </h3>
+                    <span class="text-xs font-semibold px-2.5 py-1 bg-parchment-200/80 text-parchment-800 rounded-full">
+                        12 Bulan
+                    </span>
+                </div>
+                <div id="month-list" class="space-y-2.5 max-h-[60vh] lg:max-h-[64vh] overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Daftar bulan diisi otomatis oleh JavaScript -->
+                </div>
+            </aside>
+
+            <!-- PANEL KANAN: Kotak Review / Preview Project (Mode Browser) -->
+            <main class="lg:col-span-8 xl:col-span-8 w-full">
+                <div id="preview-container" class="bg-white/85 backdrop-blur-md border-2 border-parchment-300/90 rounded-3xl shadow-lg flex flex-col overflow-hidden h-[70vh] lg:h-[75vh] min-h-[500px]">
+                    
+                    <!-- Browser Top Bar -->
+                    <div class="browser-topbar px-4 py-3 bg-parchment-200/80 border-b border-parchment-300 flex items-center gap-3">
+                        <!-- Window Control Dots -->
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <span class="w-3 h-3 rounded-full bg-rose-400/90 border border-rose-500/30"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400/90 border border-amber-500/30"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400/90 border border-emerald-500/30"></span>
+                        </div>
+
+                        <!-- Address Bar -->
+                        <div class="address-bar-box flex-1 flex items-center gap-2 bg-white/90 border border-parchment-300/80 rounded-xl px-3 py-1.5 text-xs text-parchment-700 overflow-hidden shadow-inner">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0"></i>
+                            <span id="browser-url" class="truncate font-mono select-all">https://occ-team-gz.github.io/Desain-Mahar/</span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button onclick="reloadIframe()" title="Muat ulang halaman" class="p-1.5 text-parchment-700 hover:text-parchment-900 hover:bg-parchment-300/50 rounded-lg transition-colors cursor-pointer">
+                                <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                            </button>
+                            <a id="browser-external-link" href="https://occ-team-gz.github.io/Desain-Mahar/" target="_blank" rel="noopener noreferrer" title="Buka di tab baru" class="p-1.5 text-parchment-700 hover:text-parchment-900 hover:bg-parchment-300/50 rounded-lg transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Content Area: Iframe Browser View -->
+                    <div class="relative flex-1 bg-white w-full h-full">
+                        <!-- Loading Overlay -->
+                        <div id="browser-loading" class="hidden absolute inset-0 bg-parchment-50/90 backdrop-blur-sm flex flex-col items-center justify-center z-10 transition-opacity duration-300">
+                            <div class="w-9 h-9 border-4 border-parchment-300 border-t-parchment-800 rounded-full animate-spin mb-3"></div>
+                            <span class="text-xs font-medium text-parchment-700">Memuat halaman...</span>
+                        </div>
+
+                        <!-- Placeholder sebelum klik proyek -->
+                        <div id="browser-placeholder" class="absolute inset-0 flex flex-col items-center justify-center bg-parchment-50/70 p-6 text-center z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-parchment-200/80 border border-parchment-300 flex items-center justify-center mb-4 shadow-inner">
+                                <i data-lucide="globe" class="w-8 h-8 text-parchment-700"></i>
+                            </div>
+                            <button onclick="selectFirstProject()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-parchment-800 hover:bg-parchment-900 text-parchment-50 text-sm font-medium rounded-xl shadow transition-all cursor-pointer">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Muat Halaman</span>
+                            </button>
+                        </div>
+
+                        <!-- Embedded Webpage -->
+                        <iframe 
+                            id="browser-iframe" 
+                            src="about:blank" 
+                            class="w-full h-full border-0"
+                            title="Preview Halaman Proyek"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 bg-parchment-900 text-parchment-50 text-sm font-medium rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-parchment-300"></i>
+        <span id="toast-msg">Tautan dibuka</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. DATA & LOGIKA JAVASCRIPT                -->
+    <!-- ========================================== -->
+    <script>
+        // Data Proyek Lengkap Januari - Desember 2026
+        // Anda dapat dengan mudah mengganti 'title', 'summary', dan 'link' di sini
+        const dashboardData = [
+            {
+                month: "Januari",
+                projects: [
+                    {
+                        id: "jan-1",
+                        title: "Rekrutmen Talenta Q1 2026",
+                        category: "Talent Acquisition",
+                        status: "Selesai",
+                        date: "15 Januari 2026",
+                        summary: "Penyusunan strategi rekrutmen awal tahun, pemetaan kebutuhan SDM di seluruh divisi operasional, serta pelaksanaan seleksi batch pertama tahun 2026.",
+                        highlights: ["Target 25 kandidat terpenuhi", "Waktu rekrutmen turun 18%", "Integrasi sistem ATS baru"],
+                        link: "https://occ-team-gz.github.io/Desain-Mahar/"
+                    },
+                    {
+                        id: "jan-2",
+                        title: "Kick-Off KPI & Sasaran SDM",
+                        category: "Performance",
+                        status: "Selesai",
+                        date: "28 Januari 2026",
+                        summary: "Sosialisasi target kerja individu dan departemen tahun 2026 untuk menyelaraskan visi Kor SDM dengan rencana strategis perusahaan.",
+                        highlights: ["100% divisi telah tandatangan KPI", "Dashboard monitoring aktif"],
+                        link: "https://www.contoh-kpi-jan2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Februari",
+                projects: [
+                    {
+                        id: "feb-1",
+                        title: "Program Onboarding Karyawan Baru",
+                        category: "People Development",
+                        status: "Selesai",
+                        date: "10 Februari 2026",
+                        summary: "Pelaksanaan orientasi komprehensif bagi karyawan baru mencakup pengenalan budaya kerja, SOP perusahaan, dan sesi mentoring langsung.",
+                        highlights: ["Skor kepuasan peserta 4.8/5", "20 karyawan baru terintegrasi"],
+                        link: "https://www.contoh-onboarding-feb2026.com"
+                    },
+                    {
+                        id: "feb-2",
+                        title: "Audit Administrasi & Payroll",
+                        category: "Compensation & Benefit",
+                        status: "Selesai",
+                        date: "25 Februari 2026",
+                        summary: "Pemeriksaan rutin keakuratan data absensi, tunjangan, dan sistem penggajian untuk memastikan kepatuhan regulasi ketenagakerjaan.",
+                        highlights: ["Akurasi data 99.9%", "Zero error pencairan"],
+                        link: "https://www.contoh-payroll-feb2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Maret",
+                projects: [
+                    {
+                        id: "mar-1",
+                        title: "Pelatihan Leadership Dasar",
+                        category: "Learning & Development",
+                        status: "Selesai",
+                        date: "12 Maret 2026",
+                        summary: "Workshop kepemimpinan bagi para Supervisor dan Team Leader guna meningkatkan efektivitas komunikasi serta pengambilan keputusan tim.",
+                        highlights: ["35 peserta lulus sertifikasi", "Studi kasus operasional nyata"],
+                        link: "https://www.contoh-leadership-mar2026.com"
+                    },
+                    {
+                        id: "mar-2",
+                        title: "Evaluasi Kinerja Kuartal I",
+                        category: "Performance",
+                        status: "Selesai",
+                        date: "30 Maret 2026",
+                        summary: "Review capaian KPI triwulan pertama tahun 2026 dan penyusunan rencana tindak lanjut bagi unit yang membutuhkan pendampingan.",
+                        highlights: ["Capaian rata-rata 94%", "Laporan Q1 siap dipresentasikan"],
+                        link: "https://www.contoh-evaluasiq1-mar2026.com"
+                    }
+                ]
+            },
+            {
+                month: "April",
+                projects: [
+                    {
+                        id: "apr-1",
+                        title: "Survei Kepuasan Karyawan",
+                        category: "Employee Engagement",
+                        status: "Selesai",
+                        date: "14 April 2026",
+                        summary: "Pengumpulan aspirasi dan tingkat keterikatan (engagement) karyawan terhadap lingkungan kerja, fasilitas, dan gaya kepemimpinan.",
+                        highlights: ["Partisipasi responden 92%", "Skor eNPS meningkat +12 poin"],
+                        link: "https://www.contoh-survei-apr2026.com"
+                    },
+                    {
+                        id: "apr-2",
+                        title: "Pembaruan SOP Kor SDM",
+                        category: "Policy & Compliance",
+                        status: "Selesai",
+                        date: "27 April 2026",
+                        summary: "Revisi dan digitalisasi standar operasional prosedur cuti, lembur, dan perjalanan dinas agar lebih efisien dan transparan.",
+                        highlights: ["Proses approval lebih cepat 50%", "Tersedia di portal internal"],
+                        link: "https://www.contoh-sop-apr2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Mei",
+                projects: [
+                    {
+                        id: "mei-1",
+                        title: "Workshop Digitalisasi HR",
+                        category: "Innovation",
+                        status: "Selesai",
+                        date: "18 Mei 2026",
+                        summary: "Pelatihan pemanfaatan teknologi dan otomasi data dalam pengelolaan administrasi serta analitik sumber daya manusia.",
+                        highlights: ["Penghematan 10 jam kerja/minggu", "Template dashboard otomatis"],
+                        link: "https://www.contoh-digital-mei2026.com"
+                    },
+                    {
+                        id: "mei-2",
+                        title: "Program Kesejahteraan & K3",
+                        category: "Health & Safety",
+                        status: "Selesai",
+                        date: "29 Mei 2026",
+                        summary: "Pelaksanaan pemeriksaan kesehatan berkala (Medical Check Up) dan sosialisasi keselamatan kerja di area operasional.",
+                        highlights: ["150 karyawan mengikuti MCU", "Simulasi tanggap darurat sukses"],
+                        link: "https://www.contoh-k3-mei2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Juni",
+                projects: [
+                    {
+                        id: "jun-1",
+                        title: "Mid-Year Review 2026",
+                        category: "Performance",
+                        status: "Selesai",
+                        date: "19 Juni 2026",
+                        summary: "Evaluasi tengah tahun secara menyeluruh terhadap pencapaian target Kor SDM semester I dan penyesuaian strategi semester II.",
+                        highlights: ["Presentasi direksi berjalan lancar", "Proyeksi anggaran terkendali"],
+                        link: "https://www.contoh-midyear-jun2026.com"
+                    },
+                    {
+                        id: "jun-2",
+                        title: "Talent Mapping & Suksesi",
+                        category: "Talent Management",
+                        status: "Selesai",
+                        date: "26 Juni 2026",
+                        summary: "Pemetaan potensi karyawan terbaik (high-potential) untuk mempersiapkan kandidat pemimpin masa depan di perusahaan.",
+                        highlights: ["9-Box Matrix diperbarui", "15 kandidat suksesor teridentifikasi"],
+                        link: "https://www.contoh-talent-jun2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Juli",
+                projects: [
+                    {
+                        id: "jul-1",
+                        title: "Rekrutmen & Magang Batch 2",
+                        category: "Talent Acquisition",
+                        status: "Berjalan",
+                        date: "10 Juli 2026",
+                        summary: "Kerjasama dengan universitas mitra untuk program magang bersertifikat serta pemenuhan posisi spesialis semester II.",
+                        highlights: ["5 universitas mitra aktif", "12 posisi strategis terisi"],
+                        link: "https://www.contoh-magang-jul2026.com"
+                    },
+                    {
+                        id: "jul-2",
+                        title: "Gathering & Team Building",
+                        category: "Employee Engagement",
+                        status: "Berjalan",
+                        date: "24 Juli 2026",
+                        summary: "Kegiatan luar ruangan untuk mempererat kolaborasi lintas divisi dan meningkatkan semangat kebersamaan seluruh staf.",
+                        highlights: ["Tingkat kehadiran 95%", "Dokumentasi video telah dirilis"],
+                        link: "https://www.contoh-gathering-jul2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Agustus",
+                projects: [
+                    {
+                        id: "agu-1",
+                        title: "Semarak Budaya Kerja 2026",
+                        category: "Corporate Culture",
+                        status: "Berjalan",
+                        date: "17 Agustus 2026",
+                        summary: "Rangkaian kegiatan peringatan kemerdekaan sekaligus kampanye internalisasi nilai-nilai inti perusahaan kepada seluruh insan SDM.",
+                        highlights: ["Lomba inovasi antar unit", "Penghargaan karyawan teladan"],
+                        link: "https://www.contoh-budaya-agu2026.com"
+                    },
+                    {
+                        id: "agu-2",
+                        title: "Sertifikasi Kompetensi Profesi",
+                        category: "Learning & Development",
+                        status: "Berjalan",
+                        date: "28 Agustus 2026",
+                        summary: "Pengiriman staf terpilih untuk mengikuti uji kompetensi dan sertifikasi nasional sesuai bidang keahlian masing-masing.",
+                        highlights: ["100% tingkat kelulusan", "Lisensi aktif 3 tahun"],
+                        link: "https://www.contoh-sertifikasi-agu2026.com"
+                    }
+                ]
+            },
+            {
+                month: "September",
+                projects: [
+                    {
+                        id: "sep-1",
+                        title: "Evaluasi Kinerja Kuartal III",
+                        category: "Performance",
+                        status: "Direncanakan",
+                        date: "22 September 2026",
+                        summary: "Pemantauan progres sasaran kerja triwulan ketiga dan identifikasi peluang akselerasi menjelang kuartal terakhir tahun 2026.",
+                        highlights: ["Fokus pada penyelesaian KPI", "Sesi 1-on-1 coaching"],
+                        link: "https://www.contoh-evaluasiq3-sep2026.com"
+                    },
+                    {
+                        id: "sep-2",
+                        title: "Optimalisasi Sistem HRIS",
+                        category: "Technology",
+                        status: "Direncanakan",
+                        date: "29 September 2026",
+                        summary: "Pembaruan fitur aplikasi mandiri karyawan (Employee Self-Service) untuk mempercepat layanan administrasi harian.",
+                        highlights: ["Integrasi notifikasi mobile", "Keamanan data ditingkatkan"],
+                        link: "https://www.contoh-hris-sep2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Oktober",
+                projects: [
+                    {
+                        id: "okt-1",
+                        title: "Perencanaan Anggaran SDM 2027",
+                        category: "Strategic Planning",
+                        status: "Direncanakan",
+                        date: "16 Oktober 2026",
+                        summary: "Penyusunan draf kebutuhan anggaran tenaga kerja, pelatihan, dan fasilitas kesejahteraan karyawan untuk tahun buku berikutnya.",
+                        highlights: ["Analisis efisiensi biaya", "Rencana penambahan formasi"],
+                        link: "https://www.contoh-budget-okt2026.com"
+                    },
+                    {
+                        id: "okt-2",
+                        title: "Forum Diskusi & Townhall",
+                        category: "Internal Comm",
+                        status: "Direncanakan",
+                        date: "30 Oktober 2026",
+                        summary: "Pertemuan terbuka antara manajemen dan seluruh karyawan untuk membahas capaian terbaru serta rencana akhir tahun.",
+                        highlights: ["Sesi tanya jawab interaktif", "Update arah kebijakan 2027"],
+                        link: "https://www.contoh-townhall-okt2026.com"
+                    }
+                ]
+            },
+            {
+                month: "November",
+                projects: [
+                    {
+                        id: "nov-1",
+                        title: "Review Struktur & Beban Kerja",
+                        category: "Org Development",
+                        status: "Direncanakan",
+                        date: "13 November 2026",
+                        summary: "Analisis beban kerja (Workload Analysis) guna memastikan efektivitas struktur organisasi dan pemerataan tugas antar unit.",
+                        highlights: ["Rekomendasi penyesuaian posisi", "Efisiensi alur koordinasi"],
+                        link: "https://www.contoh-wla-nov2026.com"
+                    },
+                    {
+                        id: "nov-2",
+                        title: "Persiapan Apresiasi Karyawan",
+                        category: "Employee Engagement",
+                        status: "Direncanakan",
+                        date: "27 November 2026",
+                        summary: "Penilaian akhir kandidat penerima penghargaan masa kerja (Long Service Award) dan kategori inovasi terbaik tahun 2026.",
+                        highlights: ["Penilaian objektif lintas tim", "Finalisasi konsep acara"],
+                        link: "https://www.contoh-apresiasi-nov2026.com"
+                    }
+                ]
+            },
+            {
+                month: "Desember",
+                projects: [
+                    {
+                        id: "des-1",
+                        title: "Laporan Akhir Tahun Kor SDM 2026",
+                        category: "Annual Report",
+                        status: "Direncanakan",
+                        date: "18 Desember 2026",
+                        summary: "Penyusunan laporan komprehensif seluruh capaian, tantangan, dan pelajaran penting (lessons learned) sepanjang tahun 2026.",
+                        highlights: ["Ringkasan eksekutif lengkap", "Data perbandingan 2025 vs 2026"],
+                        link: "https://www.contoh-laporantahunan-des2026.com"
+                    },
+                    {
+                        id: "des-2",
+                        title: "Penetapan Roadmap SDM 2027",
+                        category: "Strategic Planning",
+                        status: "Direncanakan",
+                        date: "29 Desember 2026",
+                        summary: "Pengesahan rencana kerja strategis dan kalender program unggulan Kor SDM untuk menyambut tahun 2027.",
+                        highlights: ["Target jangka pendek & panjang", "Kesiapan implementasi Januari"],
+                        link: "https://www.contoh-roadmap-des2026.com"
+                    }
+                ]
+            }
+        ];
+
+        // State
+        let openMonthIndex = null;
+        let activeProjectId = null;
+
+        // Render Daftar Bulan & Proyek (Accordion) di Panel Kiri
+        function renderMonthList() {
+            const container = document.getElementById('month-list');
+            container.innerHTML = '';
+
+            dashboardData.forEach((item, index) => {
+                const isOpen = openMonthIndex === index;
+
+                // Wrapper Card per Bulan
+                const monthWrapper = document.createElement('div');
+                monthWrapper.className = `month-card rounded-xl border transition-all duration-200 ${
+                    isOpen 
+                        ? 'open-card bg-parchment-100/90 border-parchment-400 shadow-sm' 
+                        : 'bg-white/70 border-parchment-200 hover:border-parchment-300'
+                }`;
+
+                // Tombol Toggle Bulan
+                const monthBtn = document.createElement('button');
+                monthBtn.className = `w-full flex items-center justify-between px-4 py-3 text-left font-medium transition-colors cursor-pointer rounded-xl`;
+                monthBtn.onclick = () => toggleMonth(index);
+                monthBtn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold ${
+                            isOpen 
+                                ? 'bg-parchment-800 text-parchment-50' 
+                                : 'bg-parchment-200 text-parchment-800'
+                        }">
+                            ${index + 1}
+                        </span>
+                        <span class="text-parchment-900 font-semibold">${item.month}</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-parchment-600 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}"></i>
+                `;
+
+                // Container Dropdown Nama Proyek
+                const projectsContainer = document.createElement('div');
+                projectsContainer.className = `accordion-content ${isOpen ? 'open' : ''}`;
+                
+                const innerDiv = document.createElement('div');
+                innerDiv.className = 'accordion-inner';
+                
+                const listDiv = document.createElement('div');
+                listDiv.className = 'px-3 pb-3 pt-1 space-y-1.5';
+
+                item.projects.forEach(proj => {
+                    const isActive = activeProjectId === proj.id;
+                    const rowDiv = document.createElement('div');
+                    rowDiv.className = 'flex items-center gap-1.5';
+
+                    const projBtn = document.createElement('button');
+                    projBtn.className = `flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm text-left transition-all cursor-pointer border ${
+                        isActive
+                            ? 'proj-btn-active bg-parchment-800 text-parchment-50 border-parchment-800 shadow-sm font-medium'
+                            : 'proj-btn-item bg-white/80 hover:bg-parchment-200/70 text-parchment-800 border-parchment-200/80'
+                    }`;
+                    projBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        selectProject(item.month, proj);
+                    };
+                    projBtn.innerHTML = `
+                        <div class="flex items-center gap-2 truncate">
+                            <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${isActive ? 'bg-parchment-200' : 'bg-parchment-500'}"></span>
+                            <span class="truncate">${proj.title}</span>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 flex-shrink-0 opacity-70"></i>
+                    `;
+
+                    // Tombol Copy Script GS (Spreadsheet) di samping setiap project
+                    const copyBtn = document.createElement('button');
+                    copyBtn.className = 'copy-gs-btn flex-shrink-0 p-2.5 rounded-lg border border-parchment-300 bg-white/90 hover:bg-parchment-200 text-parchment-700 transition-all cursor-pointer';
+                    copyBtn.title = 'Copy script Kode.gs';
+                    copyBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        copyProjectGsCode(proj);
+                    };
+                    copyBtn.innerHTML = `<i data-lucide="copy" class="w-4 h-4"></i>`;
+
+                    rowDiv.appendChild(projBtn);
+                    rowDiv.appendChild(copyBtn);
+                    listDiv.appendChild(rowDiv);
+                });
+
+                innerDiv.appendChild(listDiv);
+                projectsContainer.appendChild(innerDiv);
+
+                monthWrapper.appendChild(monthBtn);
+                monthWrapper.appendChild(projectsContainer);
+                container.appendChild(monthWrapper);
+            });
+
+            // Re-initialize Lucide Icons
+            lucide.createIcons();
+        }
+
+        // Fungsi Buka/Tutup Toggle Bulan
+        function toggleMonth(index) {
+            if (openMonthIndex === index) {
+                openMonthIndex = null;
+            } else {
+                openMonthIndex = index;
+            }
+            renderMonthList();
+        }
+
+        // Fungsi Menampilkan Review Proyek di Panel Kanan (Mode Browser)
+        function selectProject(monthName, project) {
+            activeProjectId = project.id;
+            renderMonthList();
+
+            const targetUrl = project.link || "https://occ-team-gz.github.io/Desain-Mahar/";
+            const iframe = document.getElementById('browser-iframe');
+            const urlBar = document.getElementById('browser-url');
+            const extLink = document.getElementById('browser-external-link');
+            const placeholder = document.getElementById('browser-placeholder');
+            const loading = document.getElementById('browser-loading');
+
+            // Update URL bar & external button
+            urlBar.textContent = targetUrl;
+            extLink.href = targetUrl;
+
+            // Hide placeholder & show loading spinner
+            if (placeholder) placeholder.classList.add('hidden');
+            if (loading) loading.classList.remove('hidden');
+
+            // Load page into iframe
+            iframe.onload = () => {
+                if (loading) loading.classList.add('hidden');
+            };
+            iframe.src = targetUrl;
+            showToast(`Memuat ${project.title}`);
+        }
+
+        // Fungsi Muat Ulang Iframe
+        function reloadIframe() {
+            const iframe = document.getElementById('browser-iframe');
+            const loading = document.getElementById('browser-loading');
+            if (iframe.src && iframe.src !== 'about:blank') {
+                if (loading) loading.classList.remove('hidden');
+                iframe.src = iframe.src;
+            }
+        }
+
+        // Fungsi Menutup Splash Screen & Membuka Dashboard
+        function enterDashboard() {
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.classList.add('hidden-splash');
+            }
+        }
+
+        let splashTimer = null;
+
+        // Fungsi Tutup Splash Screen Otomatis
+        function startSplashAutoClose() {
+            if (splashTimer) clearTimeout(splashTimer);
+            splashTimer = setTimeout(() => {
+                enterDashboard();
+            }, 3400); // Otomatis buka dashboard tepat setelah teks ke-3 hilang
+        }
+
+        // Fungsi Putar Ulang Intro
+        function showSplashAgain() {
+            const splash = document.getElementById('splash-screen');
+            if (!splash) return;
+            splash.classList.remove('hidden-splash');
+
+            // Reset animasi step 1, 2, 3 & garis agar berjalan ulang dari awal
+            splash.querySelectorAll('.step-1, .step-2, .step-3, .animate-line').forEach(el => {
+                el.style.animation = 'none';
+                void el.offsetWidth; // trigger reflow
+                el.style.animation = '';
+            });
+
+            startSplashAutoClose();
+        }
+
+        // Fungsi Salin Script Kode.gs (Spreadsheet) untuk tiap Project
+        function copyProjectGsCode(project) {
+            const defaultGsCode = `// Script Google Apps Script (.gs) - ${project.title}\nfunction doGet(e) {\n  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();\n  var data = sheet.getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(data))\n    .setMimeType(ContentService.MimeType.JSON);\n}`;
+            const codeToCopy = project.gsCode || defaultGsCode;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = codeToCopy;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast(`Kode .gs "${project.title}" disalin!`);
+        }
+
+        // Fungsi Toggle Mode Dark (Outline Hijau Tosca Neon)
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            const label = document.getElementById('dark-mode-label');
+            const btn = document.getElementById('dark-mode-btn');
+            if (isDark) {
+                label.textContent = 'Mode Terang';
+                btn.className = 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-teal-300 bg-slate-900 border border-teal-400 rounded-xl shadow-[0_0_12px_rgba(45,212,191,0.4)] transition-all cursor-pointer';
+            } else {
+                label.textContent = 'Mode Dark';
+                btn.className = 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-parchment-800 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl transition-all cursor-pointer';
+            }
+            lucide.createIcons();
+        }
+
+        // Fungsi Toast Notifikasi
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100', '-translate-y-2');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100', '-translate-y-2');
+            }, 3000);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            renderMonthList();
+            lucide.createIcons();
+            startSplashAutoClose();
+        };
+    </script>
+</body>
+</html>
